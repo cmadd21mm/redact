@@ -1,10 +1,16 @@
 # Redact
 
-Find sensitive details in text and PDFs. Review and export masked plain text offline.
+**Mask personal details before sharing.** Find email addresses, numbers and custom phrases in a PDF or text file. Check the masked text before copying it.
 
-[**Download Redact.html**](https://github.com/cmadd21mm/redact/releases/latest/download/Redact.html) · Open the file in a current desktop browser. No installation or sign-in required.
+[**Try Redact in your browser →**](https://cmadd21mm.github.io/redact/) · [All tools](https://cmadd21mm.github.io/)
 
-![Redact example](preview.png)
+[Download the standalone HTML](https://github.com/cmadd21mm/redact/releases/latest/download/Redact.html) for offline use.
+
+![Redact walkthrough with sample data](demo.gif)
+
+**Try this** — Add another name to the sample and switch to solid blocks. Check every line before sharing. Only the exported text is masked, and pattern matching can miss details.
+
+[View a still screenshot](preview.png)
 
 ## Prepare a shareable excerpt
 
@@ -34,6 +40,12 @@ npm run build
 ```
 
 Open `dist/Redact.html`. The root `index.html` is the build template. All runtime code and styles are included in the generated file.
+
+## Related tools
+
+[PDFtoMD](https://github.com/cmadd21mm/pdftomd) · [Scribe](https://github.com/cmadd21mm/scribe)
+
+If Redact helped you, consider starring this repository so others can find it.
 
 ## Contributing
 
