@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Redact · Private text editor</title>
+    <style>
+      /* STYLE */
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <b
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3 5H21M3 12H15M3 19H19"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            /></svg
+          >Redact</b
+        ><small>Private text editor</small>
+      </header>
+      <h1>Share less.</h1>
+      <section class="toolbar">
+        <div class="row left">
+          <button id="load">Open document</button
+          ><input
+            id="file"
+            hidden
+            type="file"
+            accept=".pdf,.txt,.md,.csv"
+          /><button class="soft" id="clear">Clear</button
+          ><small>Or drop a PDF, TXT, MD or CSV file · 25 MB max</small>
+        </div>
+        <div class="row left" id="rules"></div>
+      </section>
+      <div class="grid">
+        <section>
+          <h2>Original</h2>
+          <textarea
+            id="source"
+            aria-label="Text to redact"
+            spellcheck="false"
+            autocomplete="off"
+          >
+Hi Jordan,
+
+Please send the updated agreement to jordan@example.org or call (415) 555-0132.
+
+Our reference is 123-45-6789.
+
+Thank you,
+Morgan</textarea
+          ><label
+            >Extra names or phrases · one per line<textarea
+              id="custom"
+              spellcheck="false"
+            >
+Jordan
+Morgan</textarea>
+          </label>
+        </section>
+        <section>
+          <div class="row">
+            <h2>Review masked text</h2>
+            <small id="stats"></small>
+          </div>
+          <pre id="preview"></pre>
+          <div class="row">
+            <select id="mode" aria-label="Replacement style">
+              <option value="label">Numbered labels</option>
+              <option value="block">Solid blocks</option></select
+            ><button id="copy" class="soft">Copy</button
+            ><button id="save">Save .txt</button>
+          </div>
+        </section>
+      </div>
+      <p class="hint caution">
+        Review every line before sharing. Pattern matching can miss personal
+        details. Only the extracted text is masked. The original file stays
+        unchanged.
+      </p>
+
+      <p id="notice" role="status"></p>
+      <footer>
+        Local processing · No uploads or analytics.
+        <a
+          href="https://github.com/cmadd21mm/redact"
+          target="_blank"
+          rel="noreferrer"
+          >Source on GitHub ↗</a
+        >
+      </footer>
+    </main>
+    <script type="module">
+      /* SCRIPT */
+    </script>
+  </body>
+</html>
