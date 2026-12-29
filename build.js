@@ -22,7 +22,7 @@ const result = await build({
   loader: { ".txt": "text" },
   legalComments: "inline",
 });
-const notices = ["esbuild", "pdfjs-dist", "gpt-tokenizer", "ignore"]
+const notices = Object.keys(JSON.parse(read("package.json")).dependencies ?? {})
   .map((n) => {
     const p = "node_modules/" + n + "/";
     const license = ["LICENSE", "LICENSE.md", "LICENSE.txt"].find((f) =>

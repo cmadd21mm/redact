@@ -26,9 +26,9 @@
               fill="none"
             /></svg
           >Redact</b
-        ><small>Private text editor</small>
+        ><small>Text export only</small>
       </header>
-      <h1>Share less.</h1>
+      <h1>Mask details in plain text</h1>
       <section class="toolbar">
         <div class="row left">
           <button id="load">Open document</button
@@ -44,28 +44,28 @@
       </section>
       <div class="grid">
         <section>
-          <h2>Original</h2>
+          <div class="row">
+            <h2>Original</h2>
+            <button class="soft" id="phrase">Mask selection</button>
+          </div>
           <textarea
             id="source"
             aria-label="Text to redact"
             spellcheck="false"
             autocomplete="off"
           >
-Hi Jordan,
+Draft for review
 
 Please send the updated agreement to jordan@example.org or call (415) 555-0132.
 
 Our reference is 123-45-6789.
 
-Thank you,
-Morgan</textarea
+Please confirm receipt.</textarea
           ><label
             >Extra names or phrases · one per line<textarea
               id="custom"
               spellcheck="false"
-            >
-Jordan
-Morgan</textarea>
+            ></textarea>
           </label>
         </section>
         <section>

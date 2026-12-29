@@ -22,7 +22,6 @@ export function fileInput(load) {
     if (!file) return;
     note("");
     try {
-      if (file.size > 25 * 1024 ** 2) throw Error("Choose a file under 25 MB.");
       await load(file);
     } catch (e) {
       note(e.message);

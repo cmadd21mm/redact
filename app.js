@@ -41,6 +41,19 @@ function render() {
 }
 $("save").onclick = () => save(output, "masked.txt");
 $("copy").onclick = () => copy(output);
+$("phrase").onclick = () => {
+  const input = $("source");
+  const phrase = input.value
+    .slice(input.selectionStart, input.selectionEnd)
+    .trim();
+  if (!phrase || /[\r\n]/.test(phrase))
+    return note("Select a phrase on one line of the original first.");
+  const custom = $("custom");
+  custom.value = [
+    ...new Set([...custom.value.split("\n").filter(Boolean), phrase]),
+  ].join("\n");
+  render();
+};
 $("load").onclick = () => $("file").click();
 $("clear").onclick = () => {
   $("source").value = $("custom").value = "";
@@ -51,6 +64,7 @@ fileInput(async (file) => {
   $("source").value = "";
   render();
   const id = version;
+  if (file.size > 25 * 1024 ** 2) throw Error("Choose a file under 25 MB.");
   if (!/\.(pdf|txt|csv|md)$/i.test(file.name))
     throw Error("Use a PDF or UTF-8 text file.");
   const pdf = /\.pdf$/i.test(file.name);

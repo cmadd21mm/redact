@@ -15,3 +15,15 @@ test("masks numbers and respects opt-outs", () => {
 });
 test("limits document size", () =>
   assert.throws(() => mask("x".repeat(500001), keys, "")));
+
+test("covers bare nine-digit identifiers and repeated names", () => {
+  assert.equal(
+    mask("Alex 123456789 for ALEX", keys, "Alex").text,
+    "[CUSTOM 1] [SSN 2] for [CUSTOM 1]",
+  );
+});
+test("combines overlapping literal selections", () =>
+  assert.equal(
+    mask("New York City", [], "New York\nYork City", true).text,
+    "████",
+  ));
