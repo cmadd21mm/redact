@@ -15,38 +15,33 @@
   <body>
     <main>
       <header>
-        <b
-          ><svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M3 5H21M3 12H15M3 19H19"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              fill="none"
-            /></svg
-          >Redact</b
-        ><small>Text export only</small>
-      </header>
-      <h1>Mask details in plain text</h1>
-      <section class="toolbar">
-        <div class="row left">
-          <button id="load">Open document</button
-          ><input
-            id="file"
-            hidden
-            type="file"
-            accept=".pdf,.txt,.md,.csv"
-          /><button class="soft" id="clear">Clear</button
-          ><small>Or drop a PDF, TXT, MD or CSV file · 25 MB max</small>
+        <h1>Redact<span aria-hidden="true"></span></h1>
+        <div>
+          <button id="clear">Clear</button
+          ><button id="load">Open document</button
+          ><input hidden type="file" id="file" accept=".pdf,.txt,.md,.csv" />
         </div>
-        <div class="row left" id="rules"></div>
-      </section>
-      <div class="grid">
+      </header>
+      <div class="subhead">
+        <strong>Plain text masking</strong
+        ><span>Drop a PDF, TXT, MD or CSV · 25 MB max</span>
+      </div>
+      <div class="desk">
+        <aside>
+          <h2>Find &amp; mask</h2>
+          <div id="rules"></div>
+          <label
+            >Extra phrases<textarea
+              id="custom"
+              spellcheck="false"
+              placeholder="One name or phrase per line"
+            ></textarea></label
+          ><small>Or select text in the original and use Mask selection.</small>
+        </aside>
         <section>
-          <div class="row">
+          <div class="cap">
             <h2>Original</h2>
-            <button class="soft" id="phrase">Mask selection</button>
+            <button id="phrase">Mask selection</button>
           </div>
           <textarea
             id="source"
@@ -61,35 +56,27 @@ Please send the updated agreement to jordan@example.org or call (415) 555-0132.
 Our reference is 123-45-6789.
 
 Please confirm receipt.</textarea
-          ><label
-            >Extra names or phrases · one per line<textarea
-              id="custom"
-              spellcheck="false"
-            ></textarea>
-          </label>
+          ><small>Editable source</small>
         </section>
-        <section>
-          <div class="row">
-            <h2>Review masked text</h2>
-            <small id="stats"></small>
+        <section class="proof">
+          <div class="cap">
+            <h2>Masked text</h2>
+            <b id="stats"></b>
           </div>
-          <pre id="preview"></pre>
-          <div class="row">
+          <pre id="preview" tabindex="0"></pre>
+          <div class="exports">
             <select id="mode" aria-label="Replacement style">
               <option value="label">Numbered labels</option>
               <option value="block">Solid blocks</option></select
-            ><button id="copy" class="soft">Copy</button
-            ><button id="save">Save .txt</button>
+            ><button id="copy">Copy</button><button id="save">Save .txt</button>
           </div>
         </section>
       </div>
-      <p class="hint caution">
-        Review every line before sharing. Pattern matching can miss personal
-        details. Only the extracted text is masked. The original file stays
-        unchanged.
+      <p class="caution">
+        <b>Review before sharing</b> Check every line for missed details. Only
+        the exported text is masked. Your original file stays unchanged.
       </p>
-
-      <p id="notice" role="status"></p>
+      <p role="status" id="notice"></p>
       <footer>
         Local processing · No uploads or analytics.
         <a

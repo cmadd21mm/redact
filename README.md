@@ -6,7 +6,7 @@
 
 Paste `Casey met CASEY.` into **Original**. Select the first name and click **Mask selection**. Both occurrences become `[CUSTOM 1]`. Switch to solid blocks if the reader should not be able to connect repeated names.
 
-![Original text and marked replacements side by side](preview.png)
+![Redact proofing view with matching rules, original text and masked copy](preview.png)
 
 ## Review the result line by line
 
