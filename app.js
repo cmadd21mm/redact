@@ -1,5 +1,5 @@
 import { $, save, note, copy, fileInput } from "./ui.js";
-import { mask, rules } from "./core.js";
+import { mask, rules, warnings } from "./core.js";
 import { extract } from "./pdf.js";
 for (const name of Object.keys(rules)) {
   const label = document.createElement("label");
@@ -75,6 +75,7 @@ function render(preserve = false) {
   version++;
   note("");
   output = "";
+  $("risk").textContent = "";
   $("preview").replaceChildren();
   $("stats").textContent = "";
   try {
@@ -87,6 +88,7 @@ function render(preserve = false) {
       $("mode").value === "block",
       $("whole").checked,
       kept,
+      $("patterns").value,
     );
     for (const part of parts) {
       const el = document.createElement(part.masked ? "mark" : "span");
@@ -101,6 +103,10 @@ function render(preserve = false) {
       $("preview").append(el);
     }
     output = text;
+    const flags = warnings(text);
+    $("risk").textContent = flags.length
+      ? "Review remaining text before export · " + flags.join(" · ")
+      : "";
     $("stats").textContent = count + " masked · " + kept.size + " kept";
     matches = spans;
     review();
@@ -127,10 +133,11 @@ $("phrase").onclick = () => {
 };
 $("load").onclick = () => $("file").click();
 $("clear").onclick = () => {
-  $("source").value = $("custom").value = "";
+  $("source").value = $("custom").value = $("patterns").value = "";
   render();
 };
-for (const id of ["source", "custom", "rules", "whole"]) $(id).oninput = render;
+for (const id of ["source", "custom", "rules", "whole", "patterns"])
+  $(id).oninput = render;
 fileInput(async (file) => {
   $("source").value = "";
   render();

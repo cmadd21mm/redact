@@ -40,6 +40,19 @@
             ><input id="whole" type="checkbox" checked /> Whole words
             only</label
           ><small>Or select text in the original and use Mask selection.</small>
+          <details>
+            <summary>Custom patterns</summary>
+            <label
+              >One per line<textarea
+                id="patterns"
+                maxlength="500"
+                placeholder="CASE-####"
+              ></textarea></label
+            ><small
+              ># matches a digit and ? matches a letter. Other characters are
+              literal.</small
+            >
+          </details>
         </aside>
         <section>
           <div class="cap">
@@ -83,6 +96,7 @@ Please confirm receipt.</textarea
         <button id="toggle"></button>
         <button id="locate">Select in original</button>
       </div>
+      <p id="risk" role="status"></p>
       <p class="caution">
         <b>Review before sharing</b> Check every line for missed details. Only
         the exported text is masked. Your original file stays unchanged.

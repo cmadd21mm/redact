@@ -1,5 +1,6 @@
 export const rules = {
-  Email: /[\p{L}\p{N}._%+-]{1,128}[ \t]*@[ \t]*[\p{L}\p{N}.-]+\.[\p{L}]{2,}/gu,
+  Email:
+    /[\p{L}\p{N}._%+-]{1,128}[ \t\r\n]{0,12}@[ \t\r\n]{0,12}[\p{L}\p{N}-]{1,63}[ \t\r\n]{0,12}\.[ \t\r\n]{0,12}(?:[\p{L}\p{N}-]{1,63}(?:\.|[ \t]{1,12}\.[ \t]{0,12})){0,10}[\p{L}]{2,63}/gu,
   SSN: /\b(?:\d{3}[- ]\d{2}[- ]\d{4})\b/g,
   ID: /\b\d{9}\b/g,
   Phone:
@@ -14,6 +15,7 @@ export function mask(
   block = false,
   whole = true,
   kept = new Set(),
+  patterns = "",
 ) {
   if (text.length > 500000)
     throw Error(
@@ -45,6 +47,27 @@ export function mask(
         "giu",
       ),
     );
+  if (patterns.length > 500 || patterns.split("\n").length > 15)
+    throw Error("Use up to 15 patterns and 500 characters.");
+  for (const pattern of patterns
+    .split(/\r?\n/)
+    .map((s) => s.trim())
+    .filter(Boolean)) {
+    const expression = Array.from(pattern, (c) =>
+      c === "#"
+        ? "[0-9]"
+        : c === "?"
+          ? "\\p{L}"
+          : c.replace(/[.*+?^$()|[\]\\{}]/g, "\\$&"),
+    ).join("");
+    match(
+      "Pattern",
+      new RegExp(
+        "(?<![\\p{L}\\p{N}_])" + expression + "(?![\\p{L}\\p{N}_])",
+        "giu",
+      ),
+    );
+  }
   const spans = [];
   for (const hit of found.sort((a, b) => a.start - b.start || b.end - a.end)) {
     const last = spans.at(-1);
@@ -79,4 +102,17 @@ export function mask(
     spans,
     text: parts.map((p) => p.value).join(""),
   };
+}
+
+export function warnings(text) {
+  const flags = [];
+  if (/@|\[at\]|\(at\)/i.test(text)) flags.push("possible email or handle");
+  if (/(?:\d[ .()/-]?){7}/.test(text)) flags.push("long number");
+  if (
+    /\b(?:api[_-]?key|password|authorization|token)\s*[:=]\s*(?!\[|█)\S{3}/i.test(
+      text,
+    )
+  )
+    flags.push("possible credential");
+  return flags;
 }
