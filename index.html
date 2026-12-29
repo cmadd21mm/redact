@@ -36,6 +36,9 @@
               spellcheck="false"
               placeholder="One name or phrase per line"
             ></textarea></label
+          ><label
+            ><input id="whole" type="checkbox" checked /> Whole words
+            only</label
           ><small>Or select text in the original and use Mask selection.</small>
         </aside>
         <section>
@@ -68,9 +71,17 @@ Please confirm receipt.</textarea
             <select id="mode" aria-label="Replacement style">
               <option value="label">Numbered labels</option>
               <option value="block">Solid blocks</option></select
-            ><button id="copy">Copy</button><button id="save">Save .txt</button>
+            ><button id="copy">Copy</button
+            ><button id="save">Save text only</button>
           </div>
         </section>
+      </div>
+      <div id="review" hidden>
+        <button id="prev" aria-label="Previous match">←</button>
+        <strong id="reason" aria-live="polite"></strong>
+        <button id="next" aria-label="Next match">→</button>
+        <button id="toggle"></button>
+        <button id="locate">Select in original</button>
       </div>
       <p class="caution">
         <b>Review before sharing</b> Check every line for missed details. Only

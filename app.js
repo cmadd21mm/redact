@@ -7,38 +7,109 @@ for (const name of Object.keys(rules)) {
   input.type = "checkbox";
   input.value = name;
   input.checked = true;
-  label.append(input, name);
+  label.append(input, name === "ID" ? "9-digit ID" : name);
   $("rules").append(label);
 }
 let output = "",
   version = 0;
-function render() {
+let cursor = 0,
+  matches = [],
+  kept = new Set();
+function review() {
+  const hit = matches[cursor];
+  $("review").hidden = !hit;
+  if (!hit) return;
+  const { start, end, kind } = hit;
+  const why =
+    {
+      ID: "Ambiguous nine-digit number",
+      SSN: "SSN format",
+      Custom: "Your phrase",
+    }[kind] || kind + " pattern";
+  $("reason").textContent =
+    cursor +
+    1 +
+    " / " +
+    matches.length +
+    " · " +
+    why +
+    " · characters " +
+    (start + 1) +
+    "–" +
+    end +
+    " · " +
+    $("source").value.slice(start, end);
+  $("toggle").textContent = kept.has(cursor) ? "Mask again" : "Keep visible";
+  const target = $("preview").querySelector('[data-index="' + cursor + '"]');
+  $("preview").querySelector(".current")?.classList.remove("current");
+  if (target) {
+    target.classList.add("current");
+    $("preview").scrollTop = target.offsetTop - 30;
+  }
+}
+$("prev").onclick = () => {
+  cursor = (cursor + matches.length - 1) % matches.length;
+  review();
+};
+$("next").onclick = () => {
+  cursor = (cursor + 1) % matches.length;
+  review();
+};
+$("toggle").onclick = () => {
+  if (kept.has(cursor)) kept.delete(cursor);
+  else kept.add(cursor);
+  render(true);
+};
+$("locate").onclick = () => {
+  const { start, end } = matches[cursor];
+  $("source").focus();
+  $("source").setSelectionRange(start, end);
+};
+function render(preserve = false) {
+  if (preserve !== true) {
+    cursor = 0;
+    kept.clear();
+  }
+  matches = [];
+  $("review").hidden = true;
   version++;
   note("");
   output = "";
   $("preview").replaceChildren();
   $("stats").textContent = "";
   try {
-    let { parts, text, count } = mask(
+    let { parts, text, count, spans } = mask(
       $("source").value,
-      [...document.querySelectorAll(":checked")]
+      [...document.querySelectorAll("#rules :checked")]
         .filter((e) => e.type === "checkbox")
         .map((e) => e.value),
       $("custom").value,
       $("mode").value === "block",
+      $("whole").checked,
+      kept,
     );
     for (const part of parts) {
       const el = document.createElement(part.masked ? "mark" : "span");
       el.textContent = part.value;
+      if (part.masked) {
+        el.dataset.index = part.index;
+        el.onclick = () => {
+          cursor = part.index;
+          review();
+        };
+      }
       $("preview").append(el);
     }
     output = text;
-    $("stats").textContent = count + " replacements";
+    $("stats").textContent = count + " masked · " + kept.size + " kept";
+    matches = spans;
+    review();
   } catch (e) {
     note(e.message);
   }
   $("copy").disabled = $("save").disabled = !output;
 }
+$("mode").oninput = () => render(true);
 $("save").onclick = () => save(output, "masked.txt");
 $("copy").onclick = () => copy(output);
 $("phrase").onclick = () => {
@@ -59,7 +130,7 @@ $("clear").onclick = () => {
   $("source").value = $("custom").value = "";
   render();
 };
-for (const id of ["source", "custom", "rules", "mode"]) $(id).oninput = render;
+for (const id of ["source", "custom", "rules", "whole"]) $(id).oninput = render;
 fileInput(async (file) => {
   $("source").value = "";
   render();
